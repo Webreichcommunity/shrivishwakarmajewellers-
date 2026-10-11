@@ -90,6 +90,7 @@ const verificationDetails = [
   ['Showroom address', business.address],
   ['Primary phone', business.phone],
   ['Business email', business.email],
+  ['GST number', '27ADBFS5406Q1ZM'],
   ['Opening hours', business.hours],
   ['Website purpose', 'Informational showroom website. No online orders or payments.'],
 ]
