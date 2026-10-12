@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 const business = {
   name: 'Shri Vishwakarma Jewellers',
   founded: '1993',
@@ -11,8 +13,8 @@ const business = {
   facebook: 'https://www.facebook.com/vishwakarmajewellersakola/',
 }
 
-// Paste ImageKit image links here. Keep logo as /logo.png.
-// Example: heroMain: 'https://ik.imagekit.io/your_id/showroom.jpg'
+const siteUrl = 'https://shrivishwakarmajewellers.in'
+
 const imageKitImages = {
   heroMain: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_7b937Edtl.png',
   heroSmallOne: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_toltwZL1b.png',
@@ -28,7 +30,7 @@ const imageKitImages = {
 const collections = [
   {
     name: 'Gold Jewellery',
-    text: 'Traditional and modern gold designs for weddings, daily wear and occasions.',
+    text: 'Traditional and modern gold designs for weddings, daily wear and family occasions.',
     image: imageKitImages.gold,
   },
   {
@@ -86,7 +88,7 @@ const policies = [
 ]
 
 const verificationDetails = [
-  ['Business name', 'Shri Vishwakarma Jewellers'],
+  ['Business name', business.name],
   ['Showroom address', business.address],
   ['Primary phone', business.phone],
   ['Business email', business.email],
@@ -112,14 +114,44 @@ const experienceSteps = [
 
 const supportNumbers = ['+91 73851 92299', '+91 70207 54007']
 
+const navigation = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Collections', href: '/collections' },
+  { label: 'Services', href: '/services' },
+  { label: 'Policies', href: '/policies' },
+  { label: 'Contact', href: '/contact' },
+]
+
+const routeMeta = {
+  home: {
+    path: '/',
+    title: 'Shri Vishwakarma Jewellers | Akola Jewellery Showroom',
+    description:
+      'Shri Vishwakarma Jewellers is a trusted jewellery showroom on MG Road, Akola, offering gold, silver, diamond, lab grown diamond, polki, gemstone and gifting collections since 1993.',
+  },
+  about: {
+    path: '/about/',
+    title: 'About Shri Vishwakarma Jewellers | Akola',
+    description:
+      'Learn about Shri Vishwakarma Jewellers, a trusted Akola jewellery showroom established in 1993 with hallmarked jewellery, certified diamonds and direct showroom service.',
+  },
+  contact: {
+    path: '/contact/',
+    title: 'Contact Shri Vishwakarma Jewellers | MG Road Akola',
+    description:
+      'Contact Shri Vishwakarma Jewellers at MG Road, Opp Municipal Corporation, Akola. Call, email, get directions and view showroom hours.',
+  },
+}
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'JewelryStore',
   name: business.name,
   legalName: business.name,
-  url: 'https://shrivishwakarmajewellers.in/',
-  logo: 'https://shrivishwakarmajewellers.in/logo.png',
-  image: 'https://shrivishwakarmajewellers.in/logo.png',
+  url: `${siteUrl}/`,
+  logo: `${siteUrl}/logo.png`,
+  image: `${siteUrl}/logo.png`,
   foundingDate: business.founded,
   telephone: business.phone,
   email: business.email,
@@ -149,6 +181,37 @@ const structuredData = {
   ],
   sameAs: [business.instagram, business.facebook],
   hasMap: business.maps,
+}
+
+function getRoute() {
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+
+  if (pathname === '/about') {
+    return 'about'
+  }
+
+  if (pathname === '/contact') {
+    return 'contact'
+  }
+
+  return 'home'
+}
+
+function updateMeta(meta) {
+  document.title = meta.title
+
+  const setMeta = (selector, attribute, value) => {
+    const tag = document.querySelector(selector)
+    if (tag) {
+      tag.setAttribute(attribute, value)
+    }
+  }
+
+  setMeta('meta[name="description"]', 'content', meta.description)
+  setMeta('meta[property="og:title"]', 'content', meta.title)
+  setMeta('meta[property="og:description"]', 'content', meta.description)
+  setMeta('meta[property="og:url"]', 'content', `${siteUrl}${meta.path}`)
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${siteUrl}${meta.path}`)
 }
 
 function ImageFrame({
@@ -193,6 +256,8 @@ function Button({ href, children, variant = 'primary' }) {
       'border-[#ffe1a0]/25 bg-white/10 text-[#fff8e6] hover:border-[#ffe1a0]/50',
     ghost:
       'border-[#ffe1a0]/20 bg-transparent text-[#ffe1a0] hover:bg-white/5',
+    light:
+      'border-[#0b244d]/20 bg-white text-[#0b244d] hover:border-[#d6a84a]',
   }
 
   return (
@@ -207,39 +272,147 @@ function Button({ href, children, variant = 'primary' }) {
   )
 }
 
-function Header() {
+function Header({ currentPath }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [menuOpen])
+
+  const isActive = (href) => {
+    if (href.startsWith('/#')) {
+      return false
+    }
+
+    return currentPath === href.replace(/\/+$/, '') || (href === '/' && currentPath === '/')
+  }
+
   return (
-    <header className="sticky top-0 z-30 border-b border-[#ffe1a0]/15 bg-[#020a1c]/95 px-3 py-3 shadow-xl shadow-black/20 backdrop-blur-xl sm:px-5 md:px-10 lg:px-16">
+    <header className="sticky top-0 z-40 border-b border-[#ffe1a0]/15 bg-[#020a1c]/95 px-3 py-3 shadow-xl shadow-black/20 backdrop-blur-xl sm:px-5 md:px-10 lg:px-16">
       <div className="flex items-center justify-between gap-3 sm:gap-6">
-      <a
-        className="flex min-w-0 flex-1 items-center gap-2 text-[#fff8e6] sm:gap-3 md:flex-none"
-        href="#home"
-        aria-label={`${business.name} home`}
+        <a
+          className="flex min-w-0 flex-1 items-center gap-2 text-[#fff8e6] sm:gap-3 md:flex-none"
+          href="/"
+          aria-label={`${business.name} home`}
+        >
+          <img
+            src="/logo.png"
+            alt=""
+            className="h-10 w-10 shrink-0 object-contain drop-shadow-[0_10px_18px_rgba(214,168,74,0.24)] sm:h-14 sm:w-14"
+          />
+          <span className="min-w-0 whitespace-nowrap text-[13px] font-black leading-none tracking-[0] min-[380px]:text-sm sm:text-base">
+            {business.name}
+          </span>
+        </a>
+
+        <nav
+          className="hidden items-center gap-6 text-sm font-extrabold text-[#fff8e6]/75 lg:flex"
+          aria-label="Primary navigation"
+        >
+          {navigation.map((item) => (
+            <a
+              className={`transition hover:text-[#ffe1a0] ${
+                isActive(item.href) ? 'text-[#ffe1a0]' : ''
+              }`}
+              href={item.href}
+              key={item.label}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            className="hidden shrink-0 rounded-lg border border-[#ffe1a0]/25 px-3 py-2 text-xs font-black text-[#ffe1a0] transition hover:bg-white/5 min-[390px]:inline-flex sm:px-4 sm:text-sm"
+            href={`tel:${business.rawPhone}`}
+          >
+            Call
+          </a>
+          <button
+            className="grid h-11 w-11 place-items-center rounded-lg border border-[#ffe1a0]/25 text-[#ffe1a0] transition hover:bg-white/5 lg:hidden"
+            type="button"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="relative block h-5 w-6" aria-hidden="true">
+              <span
+                className={`absolute left-0 top-0 h-0.5 w-6 bg-current transition ${
+                  menuOpen ? 'translate-y-2 rotate-45' : ''
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-2 h-0.5 w-6 bg-current transition ${
+                  menuOpen ? 'opacity-0' : ''
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-4 h-0.5 w-6 bg-current transition ${
+                  menuOpen ? '-translate-y-2 -rotate-45' : ''
+                }`}
+              />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        className={`fixed inset-0 z-50 flex min-h-screen flex-col bg-[radial-gradient(circle_at_72%_14%,rgba(241,202,117,0.22),transparent_28%),linear-gradient(135deg,#020a1c,#061634_54%,#0b244d)] px-5 py-5 text-[#fff8e6] transition duration-300 lg:hidden ${
+          menuOpen ? 'visible opacity-100' : 'invisible opacity-0'
+        }`}
+        aria-hidden={!menuOpen}
       >
-        <img
-          src="/logo.png"
-          alt=""
-          className="h-10 w-10 shrink-0 object-contain drop-shadow-[0_10px_18px_rgba(214,168,74,0.24)] sm:h-14 sm:w-14"
-        />
-        <span className="min-w-0 whitespace-nowrap text-[13px] font-black leading-none tracking-[0] min-[380px]:text-sm sm:text-base">
-          {business.name}
-        </span>
-      </a>
-      <nav
-        className="hidden items-center gap-7 text-sm font-extrabold text-[#fff8e6]/75 md:flex"
-        aria-label="Primary navigation"
-      >
-        <a className="hover:text-[#ffe1a0]" href="#collections">Collections</a>
-        <a className="hover:text-[#ffe1a0]" href="#services">Services</a>
-        <a className="hover:text-[#ffe1a0]" href="#policies">Policies</a>
-        <a className="hover:text-[#ffe1a0]" href="#contact">Contact</a>
-      </nav>
-      <a
-        className="hidden shrink-0 rounded-lg border border-[#ffe1a0]/25 px-3 py-2 text-xs font-black text-[#ffe1a0] transition hover:bg-white/5 min-[390px]:inline-flex sm:px-4 sm:text-sm"
-        href={`tel:${business.rawPhone}`}
-      >
-        Call
-      </a>
+        <div className="flex items-center justify-between gap-3">
+          <a className="flex min-w-0 items-center gap-3" href="/" onClick={() => setMenuOpen(false)}>
+            <img src="/logo.png" alt="" className="h-12 w-12 object-contain" />
+            <span className="text-sm font-black leading-tight">{business.name}</span>
+          </a>
+          <button
+            className="grid h-11 w-11 place-items-center rounded-lg border border-[#ffe1a0]/25 text-[#ffe1a0]"
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            X
+          </button>
+        </div>
+
+        <nav className="mt-12 grid gap-3" aria-label="Mobile navigation">
+          {navigation.map((item) => (
+            <a
+              className={`rounded-lg border px-5 py-4 text-2xl font-black transition ${
+                isActive(item.href)
+                  ? 'border-[#ffe1a0]/60 bg-[#ffe1a0]/15 text-[#ffe1a0]'
+                  : 'border-[#ffe1a0]/15 bg-white/[0.055] text-[#fff8e6]'
+              }`}
+              href={item.href}
+              key={item.label}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-auto grid gap-3 border-t border-[#ffe1a0]/15 pt-6">
+          <Button href={`tel:${business.rawPhone}`}>Call showroom</Button>
+          <Button href={`https://wa.me/${business.rawPhone}`} variant="secondary">
+            WhatsApp
+          </Button>
+        </div>
       </div>
     </header>
   )
@@ -302,6 +475,29 @@ function Hero() {
             className="min-h-[250px]"
           />
         </div>
+      </div>
+    </section>
+  )
+}
+
+function PageHero({ eyebrow, title, text, image, actions }) {
+  return (
+    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_78%_15%,rgba(241,202,117,0.22),transparent_27%),linear-gradient(135deg,#020a1c_0%,#061634_48%,#0b244d_100%)] px-5 py-16 md:px-10 md:py-24 lg:px-16">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:58px_58px] [mask-image:linear-gradient(90deg,black,transparent_75%)]" />
+      <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[0.95fr_0.75fr]">
+        <div>
+          <p className="mb-4 text-xs font-black uppercase tracking-[0.16em] text-[#f1ca75]">
+            {eyebrow}
+          </p>
+          <h1 className="max-w-4xl bg-gradient-to-r from-[#fff8e6] via-[#ffe1a0] to-[#d6a84a] bg-clip-text font-serif text-5xl font-bold leading-[0.95] tracking-[0] text-transparent md:text-7xl">
+            {title}
+          </h1>
+          <p className="mt-7 max-w-3xl text-base leading-8 text-[#fff8e6]/75 sm:text-lg">
+            {text}
+          </p>
+          {actions ? <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div> : null}
+        </div>
+        <ImageFrame src={image} alt={title} className="min-h-[360px] lg:min-h-[520px]" />
       </div>
     </section>
   )
@@ -546,6 +742,55 @@ function Policies() {
   )
 }
 
+function AboutStory() {
+  const facts = [
+    ['Established', '1993'],
+    ['Location', 'MG Road, Akola'],
+    ['Focus', 'Certified jewellery and direct support'],
+    ['Purpose', 'Informational showroom website'],
+  ]
+
+  return (
+    <section className="bg-[#fff8ea] px-5 py-20 md:px-10 md:py-28 lg:px-16">
+      <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
+        <div>
+          <p className="mb-4 text-xs font-black uppercase tracking-[0.16em] text-[#b88624]">
+            About the showroom
+          </p>
+          <h2 className="font-serif text-4xl font-bold leading-none tracking-[0] text-[#17213a] md:text-6xl">
+            Built on trust, family occasions and clear service
+          </h2>
+        </div>
+        <div className="grid gap-6">
+          <p className="m-0 text-base font-medium leading-8 text-[#5f687d]">
+            Shri Vishwakarma Jewellers is a jewellery showroom in Akola serving
+            customers since 1993. The showroom focuses on gold, silver, diamond,
+            lab grown diamond, polki, gemstone and gifting collections with
+            in-person guidance for selection, certification, custom orders and
+            after-sale support.
+          </p>
+          <p className="m-0 text-base font-medium leading-8 text-[#5f687d]">
+            The website is designed to make the business identity clear for
+            customers and platform verification: public address, phone, email,
+            GST number, hours, policies and showroom purpose are all listed
+            openly.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {facts.map(([label, value]) => (
+              <div className="rounded-lg border border-[#0b244d]/10 bg-[#fffdf6] p-5 shadow-xl shadow-[#061634]/10" key={label}>
+                <span className="block text-xs font-black uppercase tracking-[0.14em] text-[#b88624]">
+                  {label}
+                </span>
+                <strong className="mt-2 block text-lg font-black text-[#17213a]">{value}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Contact() {
   return (
     <section
@@ -564,28 +809,14 @@ function Contact() {
           <br />
           Phone: <a className="font-black text-[#8a5b0e]" href={`tel:${business.rawPhone}`}>{business.phone}</a>
           <br />
-          Email: <a className="font-black text-[#8a5b0e]" href={`mailto:${business.email}`}>{business.email}</a>
+          Email: <a className="break-all font-black text-[#8a5b0e]" href={`mailto:${business.email}`}>{business.email}</a>
           <br />
           Hours: {business.hours}
         </address>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button href={business.maps}>Google Maps</Button>
-          <a
-            className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#0b244d]/20 bg-white px-5 py-3 text-sm font-black text-[#0b244d] transition hover:-translate-y-0.5"
-            href={business.instagram}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Instagram
-          </a>
-          <a
-            className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#0b244d]/20 bg-white px-5 py-3 text-sm font-black text-[#0b244d] transition hover:-translate-y-0.5"
-            href={business.facebook}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Facebook
-          </a>
+          <Button href={business.instagram} variant="light">Instagram</Button>
+          <Button href={business.facebook} variant="light">Facebook</Button>
         </div>
       </div>
       <div className="flex flex-col justify-center rounded-lg border border-[#ffe1a0]/30 bg-[#0b244d]/80 p-7 shadow-2xl shadow-black/25 md:p-12">
@@ -605,6 +836,66 @@ function Contact() {
             ordering.
           </p>
         </div>
+      </div>
+    </section>
+  )
+}
+
+function ContactDetails() {
+  const options = [
+    ['Call', business.phone, `tel:${business.rawPhone}`],
+    ['WhatsApp', 'Message the showroom', `https://wa.me/${business.rawPhone}`],
+    ['Email', business.email, `mailto:${business.email}`],
+    ['Directions', 'Open Google Maps', business.maps],
+  ]
+
+  return (
+    <section className="bg-[#fff8ea] px-5 py-20 md:px-10 md:py-28 lg:px-16">
+      <div className="mb-12 max-w-4xl">
+        <p className="mb-4 text-xs font-black uppercase tracking-[0.16em] text-[#b88624]">
+          Quick actions
+        </p>
+        <h2 className="font-serif text-4xl font-bold leading-none tracking-[0] text-[#17213a] md:text-6xl">
+          Reach the showroom directly
+        </h2>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {options.map(([label, text, href]) => (
+          <a
+            className="rounded-lg border border-[#0b244d]/10 bg-[#fffdf6] p-6 shadow-xl shadow-[#061634]/10 transition hover:-translate-y-1 hover:border-[#d6a84a]"
+            href={href}
+            key={label}
+            target={href.startsWith('http') ? '_blank' : undefined}
+            rel={href.startsWith('http') ? 'noreferrer' : undefined}
+          >
+            <span className="block text-sm font-black uppercase tracking-[0.14em] text-[#b88624]">
+              {label}
+            </span>
+            <strong className="mt-4 block break-words text-lg font-black text-[#17213a]">{text}</strong>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function ContactPreview() {
+  return (
+    <section className="bg-[linear-gradient(135deg,#020a1c,#061634_54%,#0b244d)] px-5 py-16 md:px-10 md:py-20 lg:px-16">
+      <div className="grid gap-8 rounded-lg border border-[#ffe1a0]/25 bg-white/[0.065] p-7 shadow-2xl shadow-black/20 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+        <div>
+          <p className="mb-3 text-xs font-black uppercase tracking-[0.16em] text-[#f1ca75]">
+            Visit or call
+          </p>
+          <h2 className="font-serif text-3xl font-bold leading-tight tracking-[0] text-[#fff8e6] md:text-5xl">
+            Need showroom details for verification or visit planning?
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-[#fff8e6]/75">
+            The contact page lists the address, phone, email, support numbers,
+            showroom hours and official social links in one place.
+          </p>
+        </div>
+        <Button href="/contact/">Open contact page</Button>
       </div>
     </section>
   )
@@ -662,9 +953,9 @@ function Footer() {
             Links
           </h3>
           <div className="grid gap-2 text-sm font-bold text-gray-200">
-            <a className="hover:text-[#ffe1a0]" href="#collections">Collections</a>
-            <a className="hover:text-[#ffe1a0]" href="#services">Services</a>
-            <a className="hover:text-[#ffe1a0]" href="#policies">Policies</a>
+            <a className="hover:text-[#ffe1a0]" href="/">Home</a>
+            <a className="hover:text-[#ffe1a0]" href="/about/">About</a>
+            <a className="hover:text-[#ffe1a0]" href="/contact/">Contact</a>
             <a className="hover:text-[#ffe1a0]" href={business.maps} target="_blank" rel="noreferrer">Google Maps</a>
           </div>
         </div>
@@ -677,23 +968,89 @@ function Footer() {
   )
 }
 
+function HomePage() {
+  return (
+    <>
+      <Hero />
+      <TrustBand />
+      <Collections />
+      <Services />
+      <Experience />
+      <VerificationDetails />
+      <Policies />
+      <ContactPreview />
+    </>
+  )
+}
+
+function AboutPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="About Shri Vishwakarma Jewellers"
+        title="Trusted jewellery service in Akola since 1993"
+        text="A family-focused showroom for certified jewellery, custom work, repair support and direct customer guidance at MG Road, Akola."
+        image={imageKitImages.showroom}
+        actions={
+          <>
+            <Button href="/contact/">Contact showroom</Button>
+            <Button href="/#collections" variant="secondary">View collections</Button>
+          </>
+        }
+      />
+      <AboutStory />
+      <Experience />
+      <VerificationDetails />
+      <Policies />
+    </>
+  )
+}
+
+function ContactPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Contact Shri Vishwakarma Jewellers"
+        title="Call, message or visit the Akola showroom"
+        text="Find the official address, phone number, email, opening hours, support numbers and map link for Shri Vishwakarma Jewellers."
+        image={imageKitImages.heroSmallOne}
+        actions={
+          <>
+            <Button href={`tel:${business.rawPhone}`}>Call showroom</Button>
+            <Button href={business.maps} variant="secondary">Get directions</Button>
+          </>
+        }
+      />
+      <Contact />
+      <ContactDetails />
+      <VerificationDetails />
+    </>
+  )
+}
+
 function App() {
+  const route = getRoute()
+  const currentPath = routeMeta[route].path.replace(/\/+$/, '') || '/'
+
+  useEffect(() => {
+    updateMeta(routeMeta[route])
+  }, [route])
+
+  const Page = {
+    home: HomePage,
+    about: AboutPage,
+    contact: ContactPage,
+  }[route]
+
   return (
     <>
       <script type="application/ld+json">
         {JSON.stringify(structuredData)}
       </script>
       <div className="min-h-screen bg-[#fff8ea] text-[#17213a]">
-        <Header />
+        <Header currentPath={currentPath} />
         <main>
-          <Hero />
-          <TrustBand />
-          <Collections />
-          <Services />
-          <Experience />
-          <VerificationDetails />
-          <Policies />
-          <Contact />
+          <Page />
         </main>
         <Footer />
       </div>
