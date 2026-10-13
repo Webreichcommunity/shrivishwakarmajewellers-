@@ -6,7 +6,7 @@ const business = {
   founded: '1993',
   phone: '+91 91582 62728',
   rawPhone: '919158262728',
-  email: 'vishwakarmajewellers@gmail.com',
+  email: 'support@shrivishwakarmajewellers.in',
   address: '421, OPPOSITE MUNCIPAL CORPORATION, MAHATMA GANDHI ROAD, AKOLA, Akola, Maharashtra, 444001',
   hours: 'Open daily, 10:00 AM to 8:00 PM',
   maps: 'https://maps.app.goo.gl/3ga19sLVtGfBjeSQ9',
@@ -130,7 +130,7 @@ const routeMeta = {
     path: '/',
     title: 'Shri Vishwakarma Jewellers | Akola Jewellery Showroom',
     description:
-      'Shri Vishwakarma Jewellers is a trusted jewellery showroom at 421, Opposite Muncipal Corporation, Mahatma Gandhi Road, Akola, offering gold, silver, diamond, polki and gifting collections since 1993.',
+      'Shri Vishwakarma Jewellers is a trusted jewellery showroom at 421, OPPOSITE MUNCIPAL CORPORATION, MAHATMA GANDHI ROAD, AKOLA, Akola, Maharashtra, 444001. Email support@shrivishwakarmajewellers.in for direct support.',
   },
   about: {
     path: '/about/',
@@ -142,7 +142,7 @@ const routeMeta = {
     path: '/contact/',
     title: 'Contact Shri Vishwakarma Jewellers | Mahatma Gandhi Road Akola',
     description:
-      'Contact Shri Vishwakarma Jewellers at 421, Opposite Muncipal Corporation, Mahatma Gandhi Road, Akola. Call, email, get directions and view showroom hours.',
+      'Contact Shri Vishwakarma Jewellers at 421, OPPOSITE MUNCIPAL CORPORATION, MAHATMA GANDHI ROAD, AKOLA, Akola, Maharashtra, 444001. Email support@shrivishwakarmajewellers.in, call, get directions and view showroom hours.',
   },
 }
 
@@ -450,11 +450,24 @@ function Hero() {
             </Button>
             <Button href={business.maps} variant="ghost">Get directions</Button>
           </div>
+          <a
+            className="mt-5 block max-w-2xl rounded-lg border border-[#ffe1a0]/25 bg-white/[0.075] px-4 py-4 text-[#fff8e6] shadow-xl shadow-black/10 transition hover:border-[#ffe1a0]/50 hover:bg-white/[0.105]"
+            href={business.maps}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="block text-xs font-black uppercase tracking-[0.16em] text-[#f1ca75]">
+              Showroom address
+            </span>
+            <strong className="mt-2 block text-sm font-black leading-6 text-[#fff8e6] sm:text-base">
+              {business.address}
+            </strong>
+          </a>
           <div className="mt-10 grid overflow-hidden rounded-lg border border-[#ffe1a0]/15 bg-[#ffe1a0]/15 sm:grid-cols-3">
             {[
               ['31+ years', 'Established 1993'],
               ['10 AM - 8 PM', 'Open every day'],
-              ['Mahatma Gandhi Road', '421, Opposite Muncipal Corporation'],
+              ['Mahatma Gandhi Road', '421, OPPOSITE MUNCIPAL CORPORATION, AKOLA'],
             ].map(([title, text]) => (
               <div className="bg-white/[0.055] p-5" key={title}>
                 <strong className="block text-lg font-black text-[#fff8e6]">{title}</strong>
@@ -751,7 +764,7 @@ function AboutStory() {
   const facts = [
     ['Legal name as per GST', business.legalName],
     ['Established', '1993'],
-    ['Location', '421, Mahatma Gandhi Road, Akola'],
+    ['Location', business.address],
     ['Focus', 'Certified jewellery and direct support'],
     ['Purpose', 'Informational showroom website'],
   ]
@@ -931,7 +944,7 @@ function Footer() {
           </div>
           <p className="mt-5 max-w-md text-sm font-medium leading-7 text-gray-200">
             Gold, diamond, lab grown diamond, polki, gemstones, silver articles,
-            utensils, gift articles and malas at 421, Mahatma Gandhi Road, Akola.
+            utensils, gift articles and malas at {business.address}.
           </p>
         </div>
         <div>
@@ -997,7 +1010,7 @@ function AboutPage() {
       <PageHero
         eyebrow="About Shri Vishwakarma Jewellers"
         title="Trusted jewellery service in Akola since 1993"
-        text="A family-focused showroom for certified jewellery, custom work, repair support and direct customer guidance at 421, Mahatma Gandhi Road, Akola."
+        text={`A family-focused showroom for certified jewellery, custom work, repair support and direct customer guidance at ${business.address}.`}
         image={imageKitImages.showroom}
         actions={
           <>
