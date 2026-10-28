@@ -10,6 +10,12 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         about: resolve(import.meta.dirname, 'about/index.html'),
+        collections: resolve(import.meta.dirname, 'collections/index.html'),
+        announcements: resolve(import.meta.dirname, 'announcements/index.html'),
+        blog: resolve(import.meta.dirname, 'blog/index.html'),
+        hallmarkArticle: resolve(import.meta.dirname, 'blog/understanding-gold-hallmarks-huid/index.html'),
+        diamondArticle: resolve(import.meta.dirname, 'blog/how-to-understand-diamond-4cs/index.html'),
+        giftingArticle: resolve(import.meta.dirname, 'blog/choosing-jewellery-for-a-meaningful-gift/index.html'),
         contact: resolve(import.meta.dirname, 'contact/index.html'),
       },
     },

@@ -1,16 +1,34 @@
-# React + Vite
+# Shri Vishwakarma Jewellers
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Marketing website for Shri Vishwakarma Jewellers, Akola. Built with React, Vite, Tailwind CSS utility classes and Framer Motion. All responsive presentation styling lives in component `className` utilities; there is no custom component stylesheet.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Production checks:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run lint
+npm run build
+```
 
-## Expanding the Oxlint configuration
+## Web3Forms contact delivery
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Create a local `.env` file from `.env.example` and set the key supplied by Web3Forms:
+
+```text
+VITE_WEB3FORMS_ACCESS_KEY=your_access_key
+```
+
+Set the same environment variable in the production host before deployment. Without a key, the form intentionally shows the visitor the showroom's email and WhatsApp alternatives instead of pretending the enquiry was sent.
+
+## SEO files
+
+- Page-specific HTML metadata is provided for every public route and article.
+- `public/sitemap.xml` lists all crawlable pages.
+- `public/robots.txt` points crawlers to the sitemap.
+- `JewelryStore`, `BreadcrumbList`, and `Article` structured data are rendered by the app.

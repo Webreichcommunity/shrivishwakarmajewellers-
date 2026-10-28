@@ -3,6 +3,9 @@ export default {
   content: [
     "./index.html",
     "./about/index.html",
+    "./collections/index.html",
+    "./announcements/index.html",
+    "./blog/**/*.html",
     "./contact/index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],

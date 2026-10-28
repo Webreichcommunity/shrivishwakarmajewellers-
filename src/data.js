@@ -1,0 +1,100 @@
+export const business = {
+  name: 'Shri Vishwakarma Jewellers',
+  legalName: 'SHRI VISHWAKARMA JEWELLERS',
+  founded: '1993',
+  phone: '+91 91582 62728',
+  rawPhone: '919158262728',
+  email: 'support@shrivishwakarmajewellers.in',
+  address: '421, Opposite Municipal Corporation, Mahatma Gandhi Road, Akola, Maharashtra 444001',
+  hours: 'Open daily, 10:00 AM–8:00 PM',
+  maps: 'https://maps.app.goo.gl/3ga19sLVtGfBjeSQ9',
+  instagram: 'https://www.instagram.com/vishwakarmajewellers_akola/',
+  facebook: 'https://www.facebook.com/vishwakarmajewellersakola/',
+}
+
+export const siteUrl = 'https://shrivishwakarmajewellers.in'
+
+const pexels = (id) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`
+
+export const images = {
+  hero: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_7b937Edtl.png',
+  heroDetail: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_toltwZL1b.png',
+  showroom: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_2neXllt9-.png',
+  gold: 'https://images.pexels.com/photos/28933799/pexels-photo-28933799.jpeg?auto=compress&cs=tinysrgb&w=1600',
+  silver: 'https://images.pexels.com/photos/5038944/pexels-photo-5038944.jpeg?auto=compress&cs=tinysrgb&w=1600',
+  gemstone: pexels(11157511),
+  diamond: pexels(32988748),
+}
+
+export const navigation = [
+  { label: 'Home', href: '/' },
+  { label: 'Our Legacy', href: '/about/' },
+  { label: 'Collections', href: '/collections/' },
+  { label: 'Articles', href: '/blog/' },
+  { label: 'Announcements', href: '/announcements/' },
+]
+
+export const collectionFamilies = [
+  {
+    id: 'gold', name: 'Gold',
+    intro: 'From timeless 22kt traditions to modern 18kt details and meaningful keepsakes.',
+    image: images.gold,
+    items: [
+      { name: 'Gold Coins', image: pexels(19693228) },
+      { name: '18kt Jewellery', image: pexels(12194366) },
+      { name: '22kt Jewellery', image: pexels(7134460) },
+      { name: 'Gold Frames', image: pexels(10391941) },
+    ],
+  },
+  {
+    id: 'silver', name: 'Silver',
+    intro: 'Useful, celebratory and beautifully crafted silver for homes, gifting and personal style.',
+    image: images.silver,
+    items: [
+      { name: 'Silver Coins', image: pexels(8442329) },
+      { name: 'Silver Utensils', image: pexels(23383959) },
+      { name: 'Gift Articles', image: pexels(6625940) },
+      { name: 'Silver Jewellery', image: pexels(11952260) },
+    ],
+  },
+  {
+    id: 'gemstones', name: 'Gemstones & Malas',
+    intro: 'Colour, symbolism and fine details brought together for personal and ceremonial wear.',
+    image: images.gemstone,
+    items: [
+      { name: 'Gemstone Jewellery', image: pexels(10813687) },
+      { name: 'Malas', image: pexels(11284849) },
+    ],
+  },
+  {
+    id: 'diamond', name: 'Diamond',
+    intro: 'Refined brilliance for milestones, celebrations and designs made to be remembered.',
+    image: images.diamond,
+    items: [
+      { name: 'Polki', image: pexels(32988748) },
+      { name: 'Real Diamonds', image: pexels(7163729) },
+      { name: 'Diamond Gifts', image: pexels(7700270) },
+    ],
+  },
+]
+
+export const legacy = [
+  { era: 'c. 1884 · Ramgad, Rajasthan', name: 'Shoramji Jangid', title: 'Where it all began', text: 'Shoramji Jangid laid the roots of a family legacy built on craftsmanship and hard work. Traditional skill and dedication became the foundation for a multi-generational jewellery journey.' },
+  { era: 'A new beginning · Khamgaon', name: 'Keshavramji Jangid', title: 'The courage to begin again', text: 'Leaving Rajasthan for Khamgaon, Maharashtra, Keshavramji began his silver craftsmanship business with limited resources and the support of his wife. He entrusted the work to Jawaharmalji with a belief that still guides the family: a lasting business is built on integrity, not shortcuts.' },
+  { era: 'The next generation', name: 'Jawaharmalji Jangid', title: 'Building on trust', text: 'Jawaharmalji carried forward Keshavramji’s vision, strengthened the family’s presence in silver craftsmanship, and helped a modest artisan enterprise become an established business for the generation that followed.' },
+  { era: 'The legacy continues', name: 'Chiranjilalji Jangid', title: 'The torchbearer', text: 'Chiranjilalji took responsibility for the family business and continued its growth. Though his journey was cut short, the values and enterprise he inherited lived on through his son, Jagdish Prasad Jangid.' },
+  { era: '1960–1993 · Maharashtra', name: 'Chandratan Jangid', title: 'Bringing the legacy to Akola', text: 'Jagdish Prasad Jangid took over the family silver business at 18 in 1960 as Shri Vishwakarma Silver House. Radheshyam Jangid and Pradeep Jangid began their gold and diamond venture as RC Jangid. In 1993, Chandratan Jangid established Shri Vishwakarma Jewellers in Akola—giving the family tradition a new home and identity.' },
+  { era: 'Growth with purpose', name: 'Rajesh, Sunil & Deepak Jangid', title: 'Expanding the vision', text: 'The brothers carried forward their father’s vision and expanded the business beyond its silver heritage to include gold and diamond jewellery—preserving its founding values while responding to changing tastes and aspirations.' },
+  { era: 'The next chapter', name: 'Shubham & Krishna Jangid', title: 'Honouring the past, shaping the future', text: 'Shubham and Krishna bring fresh perspectives to a legacy built over generations. Guided by trust, purity and integrity, they aim to preserve the traditions that shaped the business while evolving with customer expectations.' },
+]
+
+export const metaByRoute = {
+  home: { title: 'Shri Vishwakarma Jewellers Akola | Gold, Diamond & Silver Jewellery', description: 'Discover Shri Vishwakarma Jewellers in Akola—gold, diamond, silver, polki, gemstone and gifting collections backed by generations of craftsmanship and trust.', path: '/' },
+  about: { title: 'Our Legacy | Shri Vishwakarma Jewellers Akola', description: 'Follow the Jangid family jewellery legacy from Rajasthan in 1884 to Shri Vishwakarma Jewellers in Akola, established in 1993.', path: '/about/' },
+  collections: { title: 'Jewellery Collections | Gold, Silver & Diamond in Akola', description: 'Explore gold, 18kt, 22kt, silver, diamond, polki, gemstone, malas, coins, utensils and gift articles at Shri Vishwakarma Jewellers Akola.', path: '/collections/' },
+  blog: { title: 'Jewellery Guides & Articles | Shri Vishwakarma Jewellers', description: 'Practical jewellery guides from Shri Vishwakarma Jewellers on gold hallmarks, HUID, diamonds, gifting and thoughtful buying.', path: '/blog/' },
+  announcements: { title: 'Announcements | Shri Vishwakarma Jewellers Akola', description: 'View showroom updates, collection previews and sample announcement formats from Shri Vishwakarma Jewellers Akola.', path: '/announcements/' },
+  contact: { title: 'Contact Shri Vishwakarma Jewellers | Akola Showroom', description: 'Call, WhatsApp or visit Shri Vishwakarma Jewellers opposite Akola Municipal Corporation on Mahatma Gandhi Road. View hours and directions.', path: '/contact/' },
+  notFound: { title: 'Page Not Found | Shri Vishwakarma Jewellers', description: 'Return to Shri Vishwakarma Jewellers and explore our collections, legacy and showroom information.', path: '/404/' },
+}
