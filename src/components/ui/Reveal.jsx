@@ -5,12 +5,14 @@ export default function Reveal({
   className = '',
   delay = 0,
   as = 'div',
+  ...props
 }) {
   const reducedMotion = useReducedMotion()
   const Component = motion[as]
 
   return (
     <Component
+      {...props}
       className={className}
       initial={reducedMotion ? false : { opacity: 0, y: 22 }}
       whileInView={reducedMotion ? {} : { opacity: 1, y: 0 }}

@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { business, collectionFamilies, images } from '../data.js'
 import { eyebrow, sectionPad } from '../styles.js'
 import Button from '../components/ui/Button.jsx'
@@ -6,6 +8,28 @@ import Reveal from '../components/ui/Reveal.jsx'
 import VisitCta from '../components/shared/VisitCta.jsx'
 
 export default function CollectionsPage() {
+  const [activeFamily, setActiveFamily] = useState(collectionFamilies[0].id)
+
+  useEffect(() => {
+    const sections = collectionFamilies
+      .map((family) => document.getElementById(family.id))
+      .filter(Boolean)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+
+        if (visible[0]) setActiveFamily(visible[0].target.id)
+      },
+      { rootMargin: '-28% 0px -62% 0px', threshold: [0, 0.01] },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
       <PageHero
@@ -18,21 +42,41 @@ export default function CollectionsPage() {
         <Button href={`https://wa.me/${business.rawPhone}`}>Ask about availability</Button>
       </PageHero>
 
-      <div className="sticky top-24 z-30 flex gap-2 overflow-x-auto border-b border-[#441e0b]/10 bg-[#f8f3ef]/95 px-4 py-2.5 shadow-sm shadow-[#441e0b]/5 backdrop-blur-xl sm:justify-center">
-        {collectionFamilies.map((family) => (
-          <a
-            className="shrink-0 rounded-full border border-[#441e0b]/20 px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.1em] text-[#441e0b] no-underline transition hover:bg-[#441e0b] hover:text-white"
-            href={`#${family.id}`}
-            key={family.id}
-          >
-            {family.name}
-          </a>
-        ))}
+      <div className="sticky top-[6.75rem] z-40 overflow-x-auto border-y border-[#d6a84a]/20 bg-[#ece5e0]/75 px-3 py-2 shadow-[0_12px_35px_rgba(68,30,11,.12)] backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:top-[7.25rem] sm:px-6">
+        <nav
+          className="relative mx-auto flex w-max min-w-full items-center gap-1 rounded-full border border-[#d6a84a]/40 bg-[#2c1308]/90 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,.1),0_8px_30px_rgba(44,19,8,.18)] sm:min-w-0"
+          aria-label="Collection categories"
+        >
+          {collectionFamilies.map((family) => {
+            const isActive = activeFamily === family.id
+
+            return (
+              <a
+                className={`relative shrink-0 overflow-hidden rounded-full px-4 py-2.5 text-[9px] font-bold uppercase tracking-[0.11em] no-underline transition-colors sm:px-5 sm:text-[10px] ${
+                  isActive ? 'text-[#2c1308]' : 'text-white/75 hover:text-white'
+                }`}
+                href={`#${family.id}`}
+                aria-current={isActive ? 'true' : undefined}
+                onClick={() => setActiveFamily(family.id)}
+                key={family.id}
+              >
+                {isActive && (
+                  <motion.span
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#d6a84a] via-[#f0d18f] to-[#d6a84a] shadow-[0_0_24px_rgba(214,168,74,.24)]"
+                    layoutId="active-collection-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">{family.name}</span>
+              </a>
+            )
+          })}
+        </nav>
       </div>
 
       {collectionFamilies.map((family, familyIndex) => (
         <section
-          className={`${sectionPad} scroll-mt-24 ${familyIndex % 2 ? 'bg-[#e6d3ce]' : 'bg-[#ece5e0]'}`}
+          className={`${sectionPad} scroll-mt-[11rem] sm:scroll-mt-[12rem] ${familyIndex % 2 ? 'bg-[#e6d3ce]' : 'bg-[#ece5e0]'}`}
           id={family.id}
           key={family.id}
         >

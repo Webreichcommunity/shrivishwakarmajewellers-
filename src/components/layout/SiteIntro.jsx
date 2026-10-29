@@ -74,7 +74,7 @@ export default function SiteIntro({ onComplete }) {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.45, duration: 0.3 }}
         >
-          Akola · Since 1993
+          Quality · Trust · Tradition
         </motion.p>
       </div>
 

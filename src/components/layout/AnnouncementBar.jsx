@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 
 const announcement =
-  'Showroom updates  ·  Collection previews  ·  Visit plans  ·  Always confirm current details'
+  '140+ years of family craft  ·  Quality  ·  Trust  ·  Tradition  ·  Jewellery for generations'
 
 export default function AnnouncementBar() {
   const reducedMotion = useReducedMotion()

@@ -20,7 +20,14 @@ const pexels = (id) =>
 export const images = {
   hero: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_7b937Edtl.png',
   heroDetail: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_toltwZL1b.png',
+  homeHeroInset: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_2neXllt9-.png?updatedAt=1791720512424',
   showroom: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_2neXllt9-.png',
+  legacyShowcase: [
+    'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_2neXllt9-.png',
+    'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image.png?updatedAt=1791720444746',
+    'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_omHHkg5Yx.png?updatedAt=1791720529864',
+    'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/image_av9R3rfS8g.png',
+  ],
   gold: 'https://images.pexels.com/photos/28933799/pexels-photo-28933799.jpeg?auto=compress&cs=tinysrgb&w=1600',
   silver: 'https://images.pexels.com/photos/5038944/pexels-photo-5038944.jpeg?auto=compress&cs=tinysrgb&w=1600',
   gemstone: pexels(11157511),
