@@ -22,7 +22,7 @@ export default function AnnouncementBar() {
           <div className="flex shrink-0 items-center" key={group} aria-hidden={group === 1}>
             {[0, 1, 2].map((item) => (
               <span
-                className="flex items-center gap-6 pr-6 text-[9px] font-medium uppercase tracking-[0.19em] text-white/75 sm:gap-8 sm:pr-8 sm:text-[10px]"
+                className="flex items-center gap-6 pr-6 text-[11px] font-medium uppercase tracking-[0.14em] text-white/75 sm:gap-8 sm:pr-8"
                 key={item}
               >
                 {announcement}

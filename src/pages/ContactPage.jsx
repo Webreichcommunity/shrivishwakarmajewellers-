@@ -33,7 +33,7 @@ export default function ContactPage() {
             <div className="mt-6 grid grid-cols-[36px_1fr] gap-3 border-t border-[#441e0b]/15 pt-5" key={title}>
               <span className="font-serif text-sm text-[#a87358]">{number}</span>
               <div>
-                <small className="text-[9px] font-black uppercase tracking-[0.13em] text-[#9a5a3b]">{title}</small>
+                <small className="text-[11px] font-black uppercase tracking-[0.13em] text-[#9a5a3b]">{title}</small>
                 <p className="my-2 text-sm leading-6 text-[#5f4639]">{text}</p>
                 <a className="text-[11px] font-black text-[#441e0b]" href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined}>{action}</a>
               </div>

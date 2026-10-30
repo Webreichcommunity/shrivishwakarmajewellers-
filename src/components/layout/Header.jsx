@@ -53,7 +53,7 @@ export default function Header({ path }) {
       </nav>
 
       <a
-        className="hidden rounded-full border border-[#d6a84a]/70 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.1em] text-white no-underline transition hover:bg-[#d6a84a] hover:text-[#441e0b] sm:block"
+        className="hidden rounded-full border border-[#d6a84a]/70 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.1em] text-white no-underline transition hover:bg-[#d6a84a] hover:text-[#441e0b] sm:block"
         href="/contact/"
       >
         Contact
@@ -104,13 +104,13 @@ export default function Header({ path }) {
                   </button>
                 </div>
 
-                <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#d6a84a]">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d6a84a]">
                   Explore
                 </p>
                 <nav className="grid" aria-label="Mobile navigation">
                   {navigation.map((item, index) => (
                     <motion.a
-                      className={`flex items-center gap-4 border-b border-white/10 py-3 font-serif text-[1.65rem] font-normal leading-tight no-underline sm:text-3xl ${
+                      className={`flex items-center gap-3 border-b border-white/10 py-3 font-serif text-[1.2rem] font-normal leading-tight no-underline sm:text-[1.45rem] ${
                         active(item.href) ? 'text-[#efc96f]' : 'text-white'
                       }`}
                       href={item.href}
@@ -120,7 +120,7 @@ export default function Header({ path }) {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.04 }}
                     >
-                      <span className="font-sans text-[9px] font-normal text-[#d6a84a]">
+                      <span className="font-sans text-[10px] font-normal text-[#d6a84a]">
                         0{index + 1}
                       </span>
                       {item.label}
@@ -140,7 +140,7 @@ export default function Header({ path }) {
                     WhatsApp
                   </Button>
                 </div>
-                <p className="mt-auto pt-5 text-[10px] leading-5 text-white/50">
+                <p className="mt-auto pt-5 text-[11px] leading-5 text-white/55">
                   {business.address}
                 </p>
               </motion.div>

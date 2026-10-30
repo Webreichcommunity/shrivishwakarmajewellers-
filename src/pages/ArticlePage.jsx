@@ -1,6 +1,6 @@
 import { getBlogBySlug } from '../content/blogs/index.js'
 import { business } from '../data.js'
-import { eyebrow } from '../styles.js'
+import { eyebrow, heroTitle } from '../styles.js'
 import ShareButtons from '../components/articles/ShareButtons.jsx'
 import JournalPreview from '../components/shared/JournalPreview.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -20,11 +20,11 @@ export default function ArticlePage({ slug }) {
     <>
       <article className="bg-[#ece5e0]">
         <header className="bg-[#441e0b] px-5 pb-12 pt-24 text-white sm:px-8 lg:px-[max(6vw,calc((100vw-1050px)/2))] lg:pb-16 lg:pt-28">
-          <a className="mb-8 inline-block text-[10px] font-black uppercase tracking-[0.12em] text-[#e6d3ce] no-underline" href="/blog/">← All articles</a>
+          <a className="mb-8 inline-block text-[11px] font-black uppercase tracking-[0.12em] text-[#e6d3ce] no-underline" href="/blog/">← All articles</a>
           <p className={`${eyebrow} text-[#e6d3ce]`}>{article.category}</p>
-          <h1 className="max-w-4xl font-serif text-5xl font-normal leading-[.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl">{article.title}</h1>
+          <h1 className={`max-w-4xl ${heroTitle}`}>{article.title}</h1>
           <p className="mt-5 max-w-3xl text-base leading-7 text-white/70">{article.excerpt}</p>
-          <div className="mt-6 flex flex-wrap gap-5 text-[9px] font-black uppercase tracking-[0.1em] text-[#e6d3ce]">
+          <div className="mt-6 flex flex-wrap gap-5 text-[11px] font-black uppercase tracking-[0.1em] text-[#e6d3ce]">
             <span>{article.author}</span>
             <span>{articleDate.format(new Date(`${article.date}T12:00:00`))}</span>
             <span>{article.readTime}</span>

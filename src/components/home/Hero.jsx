@@ -1,14 +1,12 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { announcements } from '../../announcements.js'
 import { business, images } from '../../data.js'
-import { eyebrow } from '../../styles.js'
+import { eyebrow, heroTitle } from '../../styles.js'
 import Button from '../ui/Button.jsx'
 import CraftBadge from '../ui/CraftBadge.jsx'
 import TypewriterWord from '../ui/TypewriterWord.jsx'
 
-const highlights = [
-  ['140+', 'Years of family craft', true],
-  ['7 days', 'Open every week', false],
-]
+const heroAnnouncements = announcements.slice(0, 2)
 
 export default function Hero() {
   const reducedMotion = useReducedMotion()
@@ -33,7 +31,7 @@ export default function Hero() {
           Generations of craftsmanship · Rooted in Akola
         </motion.p>
         <motion.h1
-          className="font-serif text-[clamp(1.95rem,8.8vw,2.45rem)] font-normal leading-[0.98] tracking-[-0.05em] sm:text-6xl lg:text-[clamp(3.35rem,4.7vw,5rem)] lg:leading-[0.94]"
+          className={heroTitle}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08, duration: 0.72 }}
@@ -62,28 +60,33 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          className="mt-6 grid grid-cols-[minmax(0,1.25fr)_minmax(0,.75fr)] gap-2 border-t border-white/15 pt-4 sm:gap-3"
+          className="mt-6 grid grid-cols-1 gap-2 border-t border-white/15 pt-4 min-[430px]:grid-cols-2 sm:gap-3"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.42 }}
         >
-          {highlights.map(([number, label, featured]) => (
-            <div
-              className={`relative min-w-0 overflow-hidden rounded-xl border px-2 py-3 text-center backdrop-blur-sm sm:px-3 lg:text-left ${
-                featured
+          {heroAnnouncements.map((item, index) => (
+            <a
+              className={`group relative min-w-0 overflow-hidden rounded-xl border px-4 py-3.5 text-left text-white no-underline backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#efc96f]/80 hover:bg-white/10 ${
+                index === 0
                   ? 'border-[#d6a84a]/60 bg-gradient-to-r from-[#d6a84a]/20 to-white/[0.04] shadow-[inset_0_0_28px_rgba(214,168,74,.08)]'
                   : 'border-white/10 bg-white/[0.045]'
               }`}
-              key={number}
+              href="/announcements/"
+              key={item.title}
             >
-              {featured && <span className="absolute inset-y-0 left-0 w-0.5 bg-[#efc96f]" />}
-              <strong className={`block font-serif font-normal leading-none ${featured ? 'text-2xl text-[#efc96f] sm:text-3xl' : 'text-xl text-white sm:text-2xl'}`}>
-                {number}
-              </strong>
-              <span className="mt-1.5 block text-[9px] font-medium uppercase leading-4 tracking-[0.07em] text-white/70 sm:text-[10px]">
-                {label}
+              {index === 0 && <span className="absolute inset-y-0 left-0 w-0.5 bg-[#efc96f]" />}
+              <span className="flex items-center justify-between gap-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#f4cf82]">
+                Announcement {String(index + 1).padStart(2, '0')}
+                <span className="grid size-6 shrink-0 place-items-center rounded-full border border-white/20 text-sm text-white transition group-hover:border-[#efc96f] group-hover:bg-[#efc96f] group-hover:text-[#441e0b]">→</span>
               </span>
-            </div>
+              <strong className="mt-2 block font-serif text-lg font-normal leading-tight text-white sm:text-xl">
+                {item.title}
+              </strong>
+              <span className="mt-1.5 block text-[11px] leading-4 text-white/65">
+                {item.action}
+              </span>
+            </a>
           ))}
         </motion.div>
       </div>

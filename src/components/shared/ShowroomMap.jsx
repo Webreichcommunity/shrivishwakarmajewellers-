@@ -46,7 +46,7 @@ export default function ShowroomMap() {
             <img className="h-full w-full object-cover" src={images.showroom} alt="Shri Vishwakarma Jewellers showroom" />
           </motion.span>
           <span>
-            <small className="text-[9px] font-medium uppercase tracking-[0.15em] text-[#d6a84a]">Shri Vishwakarma Jewellers</small>
+            <small className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#d6a84a]">Shri Vishwakarma Jewellers</small>
             <strong className="mt-1 block font-serif text-base font-normal sm:text-lg">Opposite Municipal Corporation</strong>
             <span className="mt-1 block text-[11px] leading-4 text-white/65">Mahatma Gandhi Road, Akola · Open directions →</span>
           </span>

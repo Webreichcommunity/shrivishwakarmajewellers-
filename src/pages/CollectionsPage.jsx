@@ -52,7 +52,7 @@ export default function CollectionsPage() {
 
             return (
               <a
-                className={`relative shrink-0 overflow-hidden rounded-full px-4 py-2.5 text-[9px] font-bold uppercase tracking-[0.11em] no-underline transition-colors sm:px-5 sm:text-[10px] ${
+                className={`relative shrink-0 overflow-hidden rounded-full px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] no-underline transition-colors sm:px-5 ${
                   isActive ? 'text-[#2c1308]' : 'text-white/75 hover:text-white'
                 }`}
                 href={`#${family.id}`}
@@ -101,7 +101,7 @@ export default function CollectionsPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#241005]/90 via-[#241005]/5 to-transparent" />
               <div className="absolute inset-x-6 bottom-6 text-white sm:inset-x-8 sm:bottom-8">
-                <span className="text-[9px] font-medium uppercase tracking-[0.16em] text-[#f0d18f]">
+                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#f0d18f]">
                   Signature selection
                 </span>
                 <p className="mt-2 max-w-sm font-serif text-2xl leading-tight sm:text-3xl">
@@ -132,12 +132,12 @@ export default function CollectionsPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#241005]/95 via-[#241005]/5 to-transparent" />
                     <div className="absolute inset-x-5 bottom-5 z-10 text-white">
-                      <span className="text-[9px] font-medium uppercase tracking-[0.15em] text-[#f0d18f]">
+                      <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#f0d18f]">
                         {family.name} · {String(index + 1).padStart(2, '0')}
                       </span>
                       <h3 className="my-2 font-serif text-2xl font-normal sm:text-3xl">{item.name}</h3>
                       <a
-                        className="flex justify-between border-t border-white/35 pt-3 text-[10px] font-medium uppercase tracking-[0.12em] no-underline transition hover:border-[#f0d18f] hover:text-[#f0d18f]"
+                        className="flex justify-between border-t border-white/35 pt-3 text-[11px] font-medium uppercase tracking-[0.1em] no-underline transition hover:border-[#f0d18f] hover:text-[#f0d18f]"
                         href={`https://wa.me/${business.rawPhone}?text=${encodeURIComponent(`Hello, I would like to know more about ${item.name}.`)}`}
                         target="_blank"
                         rel="noreferrer"

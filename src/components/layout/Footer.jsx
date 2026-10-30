@@ -72,7 +72,7 @@ export default function Footer() {
         </section>
 
         <nav aria-labelledby="footer-explore-title">
-          <h2 className="mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d6a84a]" id="footer-explore-title">
+          <h2 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#d6a84a]" id="footer-explore-title">
             Explore
           </h2>
           <div className="grid gap-3">
@@ -85,7 +85,7 @@ export default function Footer() {
         </nav>
 
         <section aria-labelledby="footer-contact-title">
-          <h2 className="mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d6a84a]" id="footer-contact-title">
+          <h2 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#d6a84a]" id="footer-contact-title">
             Contact
           </h2>
           <div className="grid max-w-md gap-3 text-sm leading-6 text-[#f4ded0]/75">
@@ -103,7 +103,7 @@ export default function Footer() {
         </section>
 
         <section aria-labelledby="footer-promise-title">
-          <h2 className="mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d6a84a]" id="footer-promise-title">
+          <h2 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#d6a84a]" id="footer-promise-title">
             Our promise
           </h2>
           <p className="max-w-xs font-serif text-lg leading-7 text-[#f4ded0]/80">
@@ -118,7 +118,7 @@ export default function Footer() {
         </p>
 
         <a
-          className="group mx-auto flex items-center gap-2.5 text-[9px] font-medium uppercase tracking-[0.14em] text-white/65 no-underline transition hover:text-white lg:mx-0"
+          className="group mx-auto flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white/65 no-underline transition hover:text-white lg:mx-0"
           href="https://www.webreich.in"
           target="_blank"
           rel="noreferrer"

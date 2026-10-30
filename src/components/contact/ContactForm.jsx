@@ -4,7 +4,7 @@ import { business } from '../../data.js'
 const inputClass =
   'w-full border-0 border-b border-[#441e0b]/25 bg-transparent px-0 py-3 text-sm text-[#441e0b] outline-none transition focus:border-[#441e0b] focus:ring-0'
 const labelClass =
-  'grid gap-1.5 text-[9px] font-black uppercase tracking-[0.12em] text-[#441e0b]'
+  'grid gap-1.5 text-[11px] font-black uppercase tracking-[0.12em] text-[#441e0b]'
 
 export default function ContactForm() {
   const [status, setStatus] = useState('idle')
@@ -89,7 +89,7 @@ export default function ContactForm() {
           </>
         )}
       </div>
-      <small className="text-[10px] leading-5 text-[#8c7163]">
+      <small className="text-[11px] leading-5 text-[#8c7163]">
         By submitting, you consent to being contacted about this enquiry. Please
         do not send payment or sensitive identity information through this form.
       </small>

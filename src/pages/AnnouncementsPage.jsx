@@ -1,16 +1,11 @@
 import { images } from '../data.js'
+import { announcements } from '../announcements.js'
 import { eyebrow, sectionPad } from '../styles.js'
 import VisitCta from '../components/shared/VisitCta.jsx'
 import Button from '../components/ui/Button.jsx'
 import PageHero from '../components/ui/PageHero.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
-
-const announcements = [
-  { tag: 'Sample offer format', title: 'Festival gifting preview', text: 'A demonstration announcement for upcoming gold coins, silver articles and thoughtful festive gifting selections.', action: 'Ask about gifting' },
-  { tag: 'Sample plan format', title: 'Private collection consultation', text: 'A demonstration appointment notice for families who would like focused guidance while exploring wedding or milestone jewellery.', action: 'Plan a visit' },
-  { tag: 'Sample update format', title: 'New-arrival showcase', text: 'A demonstration update for newly displayed gold, diamond, polki and gemstone designs available to explore in the showroom.', action: 'Check availability' },
-]
 
 export default function AnnouncementsPage() {
   return (
@@ -33,11 +28,11 @@ export default function AnnouncementsPage() {
         <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
           {announcements.map((item, index) => (
             <Reveal as="article" className="relative min-h-[330px] w-[82vw] max-w-[340px] shrink-0 snap-center overflow-hidden border border-[#441e0b]/15 bg-[#f8f3ef] p-6 lg:w-auto lg:max-w-none" delay={index * 0.07} key={item.title}>
-              <span className="absolute right-4 top-4 rounded-full border border-[#9a5a3b]/25 bg-[#e6d3ce] px-3 py-1.5 text-[9px] font-medium uppercase tracking-[0.1em] text-[#9a5a3b]">Demo only</span>
+              <span className="absolute right-4 top-4 rounded-full border border-[#9a5a3b]/25 bg-[#e6d3ce] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#9a5a3b]">Demo only</span>
               <p className={`${eyebrow} mt-14`}>{item.tag}</p>
               <h2 className="font-serif text-3xl font-normal leading-tight text-[#441e0b]">{item.title}</h2>
               <p className="mt-4 text-sm leading-7 text-[#73584a]">{item.text}</p>
-              <a className="mt-6 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#441e0b]" href="/contact/">{item.action} <span>→</span></a>
+              <a className="mt-6 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#441e0b]" href="/contact/">{item.action} <span>→</span></a>
             </Reveal>
           ))}
         </div>

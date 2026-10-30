@@ -33,11 +33,11 @@ export default function CollectionPreview() {
             <div className="absolute inset-x-5 bottom-5 text-white">
               <span className="text-[10px] font-medium text-[#e6d3ce]">0{index + 1}</span>
               <h3 className="mt-2 font-serif text-3xl font-normal">{family.name}</h3>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.1em] text-white/65">
+              <p className="mt-1 text-[11px] uppercase tracking-[0.09em] text-white/65">
                 {family.items.length} curated categories
               </p>
               <a
-                className="mt-4 flex justify-between border-t border-white/35 pt-3 text-[10px] font-medium uppercase tracking-[0.13em] no-underline"
+                className="mt-4 flex justify-between border-t border-white/35 pt-3 text-[11px] font-medium uppercase tracking-[0.11em] no-underline"
                 href={`/collections/#${family.id}`}
               >
                 Discover <span aria-hidden="true">→</span>
@@ -46,7 +46,7 @@ export default function CollectionPreview() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-2 text-center text-[10px] font-medium uppercase tracking-[0.15em] text-[#9a5a3b] lg:hidden">
+      <p className="mt-2 text-center text-[11px] font-medium uppercase tracking-[0.12em] text-[#9a5a3b] lg:hidden">
         Swipe to explore →
       </p>
     </section>

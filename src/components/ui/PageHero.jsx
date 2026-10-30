@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { images } from '../../data.js'
-import { eyebrow } from '../../styles.js'
+import { eyebrow, heroTitle } from '../../styles.js'
 import CraftBadge from './CraftBadge.jsx'
 
 export default function PageHero({ label, title, text, image, imageAlt, children }) {
@@ -26,7 +26,7 @@ export default function PageHero({ label, title, text, image, imageAlt, children
           {label}
         </motion.p>
         <motion.h1
-          className="max-w-4xl font-serif text-5xl font-normal leading-[0.96] tracking-[-0.055em] sm:text-6xl lg:text-[clamp(3.8rem,5.8vw,5.8rem)]"
+          className={`max-w-4xl ${heroTitle}`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
