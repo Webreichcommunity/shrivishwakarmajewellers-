@@ -1,12 +1,22 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { announcements } from '../../announcements.js'
 import { business, images } from '../../data.js'
 import { eyebrow, heroTitle } from '../../styles.js'
 import Button from '../ui/Button.jsx'
 import CraftBadge from '../ui/CraftBadge.jsx'
 import TypewriterWord from '../ui/TypewriterWord.jsx'
 
-const heroAnnouncements = announcements.slice(0, 2)
+const heroPrinciples = [
+  {
+    label: 'Our foundation',
+    title: 'Values · Mission · Vision',
+    text: 'Integrity, thoughtful guidance and enduring craftsmanship.',
+  },
+  {
+    label: 'Our promise',
+    title: 'Clarity you can carry forward',
+    text: 'Honest guidance and transparent details, at every step.',
+  },
+]
 
 export default function Hero() {
   const reducedMotion = useReducedMotion()
@@ -60,33 +70,29 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          className="mt-6 grid grid-cols-1 gap-2 border-t border-white/15 pt-4 min-[430px]:grid-cols-2 sm:gap-3"
+          className="mt-6 grid grid-cols-2 gap-2 border-t border-white/15 pt-4 sm:gap-3"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.42 }}
         >
-          {heroAnnouncements.map((item, index) => (
-            <a
-              className={`group relative min-w-0 overflow-hidden rounded-xl border px-4 py-3.5 text-left text-white no-underline backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#efc96f]/80 hover:bg-white/10 ${
+          {heroPrinciples.map((item, index) => (
+            <article
+              className={`relative min-w-0 overflow-hidden rounded-xl border px-3 py-3 text-left backdrop-blur-sm sm:px-4 sm:py-3.5 ${
                 index === 0
-                  ? 'border-[#d6a84a]/60 bg-gradient-to-r from-[#d6a84a]/20 to-white/[0.04] shadow-[inset_0_0_28px_rgba(214,168,74,.08)]'
-                  : 'border-white/10 bg-white/[0.045]'
+                  ? 'border-[#d6a84a]/55 bg-gradient-to-r from-[#d6a84a]/18 to-white/[0.04] shadow-[inset_0_0_28px_rgba(214,168,74,.07)]'
+                  : 'border-white/15 bg-white/[0.055]'
               }`}
-              href="/announcements/"
               key={item.title}
             >
-              {index === 0 && <span className="absolute inset-y-0 left-0 w-0.5 bg-[#efc96f]" />}
-              <span className="flex items-center justify-between gap-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#f4cf82]">
-                Announcement {String(index + 1).padStart(2, '0')}
-                <span className="grid size-6 shrink-0 place-items-center rounded-full border border-white/20 text-sm text-white transition group-hover:border-[#efc96f] group-hover:bg-[#efc96f] group-hover:text-[#441e0b]">→</span>
+              {index === 0 && <span className="absolute inset-y-0 left-0 w-0.5 bg-[#efc96f]" aria-hidden="true" />}
+              <span className="block text-[9px] font-semibold uppercase tracking-[0.14em] text-[#f4cf82] sm:text-[10px]">
+                {item.label}
               </span>
-              <strong className="mt-2 block font-serif text-lg font-normal leading-tight text-white sm:text-xl">
+              <strong className="mt-1.5 block font-serif text-[15px] font-normal leading-tight text-white sm:text-lg">
                 {item.title}
               </strong>
-              <span className="mt-1.5 block text-[11px] leading-4 text-white/65">
-                {item.action}
-              </span>
-            </a>
+              <p className="mt-1.5 text-[10px] leading-4 text-white/65 sm:text-[11px]">{item.text}</p>
+            </article>
           ))}
         </motion.div>
       </div>

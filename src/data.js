@@ -48,10 +48,10 @@ export const collectionFamilies = [
     intro: 'From timeless 22kt traditions to modern 18kt details and meaningful keepsakes.',
     image: images.gold,
     items: [
-      { name: 'Gold Coins', image: pexels(19693228) },
-      { name: '18kt Jewellery', image: pexels(12194366) },
-      { name: '22kt Jewellery', image: pexels(7134460) },
-      { name: 'Gold Frames', image: pexels(10391941) },
+      { name: 'Gold Coins', image: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/WhatsApp%20Image%202026-10-31%20at%204.02.42%20PM.jpeg' },
+      { name: '18kt Jewellery', image: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/WhatsApp%20Image%202026-10-31%20at%203.54.27%20PM.jpeg' },
+      { name: '22kt Jewellery', image: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/WhatsApp%20Image%202026-10-31%20at%203.54.28%20PM%20(2).jpeg' },
+      { name: 'Gold Frames', image: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/WhatsApp%20Image%202026-10-31%20at%204.03.17%20PM.jpeg' },
     ],
   },
   {
@@ -59,10 +59,10 @@ export const collectionFamilies = [
     intro: 'Useful, celebratory and beautifully crafted silver for homes, gifting and personal style.',
     image: images.silver,
     items: [
-      { name: 'Silver Coins', image: pexels(8442329) },
+      { name: 'Silver Coins', image: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/WhatsApp%20Image%202026-10-31%20at%203.54.25%20PM%20(2).jpeg' },
       { name: 'Silver Utensils', image: pexels(23383959) },
-      { name: 'Gift Articles', image: pexels(6625940) },
-      { name: 'Silver Jewellery', image: pexels(11952260) },
+      { name: 'Gift Articles', image: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/WhatsApp%20Image%202026-10-31%20at%203.56.25%20PM.jpeg' },
+      { name: 'Silver Jewellery', image: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/WhatsApp%20Image%202026-11-01%20at%204.24.28%20PM.jpeg' },
     ],
   },
   {
@@ -70,8 +70,8 @@ export const collectionFamilies = [
     intro: 'Colour, symbolism and fine details brought together for personal and ceremonial wear.',
     image: images.gemstone,
     items: [
-      { name: 'Gemstone Jewellery', image: pexels(10813687) },
-      { name: 'Malas', image: pexels(11284849) },
+      { name: 'Gemstone Jewellery', image: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/WhatsApp%20Image%202026-10-31%20at%203.56.30%20PM.jpeg' },
+      { name: 'Malas', image: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/WhatsApp%20Image%202026-10-31%20at%203.56.23%20PM.jpeg' },
     ],
   },
   {
@@ -79,9 +79,9 @@ export const collectionFamilies = [
     intro: 'Refined brilliance for milestones, celebrations and designs made to be remembered.',
     image: images.diamond,
     items: [
-      { name: 'Polki', image: pexels(32988748) },
+      { name: 'Polki', image: 'https://ik.imagekit.io/pxb2xedlu/shrivishwakarmajewellers/WhatsApp%20Image%202026-10-31%20at%204.02.42%20PM%20(1).jpeg' },
       { name: 'Real Diamonds', image: pexels(7163729) },
-      { name: 'Diamond Gifts', image: pexels(7700270) },
+      { name: 'Lab Grown Diamonds', image: pexels(7700270) },
     ],
   },
 ]

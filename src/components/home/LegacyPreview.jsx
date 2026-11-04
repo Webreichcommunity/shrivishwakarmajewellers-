@@ -5,11 +5,8 @@ import { eyebrow } from '../../styles.js'
 import Button from '../ui/Button.jsx'
 import Reveal from '../ui/Reveal.jsx'
 
-const imageStrips = Array.from({ length: 7 }, (_, index) => index)
-
 export default function LegacyPreview() {
   const [activeImage, setActiveImage] = useState(0)
-  const [settledImage, setSettledImage] = useState(0)
   const [paused, setPaused] = useState(false)
   const reducedMotion = useReducedMotion()
 
@@ -25,20 +22,10 @@ export default function LegacyPreview() {
 
     const interval = window.setInterval(() => {
       setActiveImage((current) => (current + 1) % images.legacyShowcase.length)
-    }, 3400)
+    }, 1000)
 
     return () => window.clearInterval(interval)
   }, [paused, reducedMotion])
-
-  useEffect(() => {
-    if (reducedMotion || activeImage === settledImage) return undefined
-
-    const settleTimer = window.setTimeout(() => {
-      setSettledImage(activeImage)
-    }, 860)
-
-    return () => window.clearTimeout(settleTimer)
-  }, [activeImage, reducedMotion, settledImage])
 
   return (
     <section className="grid bg-[#441e0b] text-white lg:grid-cols-2">
@@ -47,46 +34,18 @@ export default function LegacyPreview() {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <img
-          className="absolute inset-0 h-full w-full object-cover"
-          src={images.legacyShowcase[reducedMotion ? activeImage : settledImage]}
-          alt="Shri Vishwakarma Jewellers showroom and craftsmanship in Akola"
-          loading="lazy"
-          decoding="async"
-        />
-
-        {!reducedMotion && activeImage !== settledImage && imageStrips.map((strip) => (
-          <motion.div
-            className="absolute inset-y-0 z-10 overflow-hidden border-r border-white/10"
-            style={{
-              left: `${(strip / imageStrips.length) * 100}%`,
-              width: `${100 / imageStrips.length + 0.08}%`,
-            }}
-            initial={{
-              clipPath: strip % 2 === 0
-                ? 'inset(0 0 100% 0)'
-                : 'inset(100% 0 0 0)',
-              y: strip % 2 === 0 ? '-5%' : '5%',
-            }}
-            animate={{ clipPath: 'inset(0 0 0 0)', y: '0%' }}
-            transition={{
-              duration: 0.58,
-              delay: strip * 0.04,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            aria-hidden="true"
-            key={`${activeImage}-${strip}`}
-          >
-            <img
-              className="absolute inset-y-0 h-full max-w-none object-cover"
-              style={{
-                left: `${strip * -100}%`,
-                width: `${imageStrips.length * 100}%`,
-              }}
-              src={images.legacyShowcase[activeImage]}
-              alt=""
-            />
-          </motion.div>
+        {images.legacyShowcase.map((source, index) => (
+          <motion.img
+            className="absolute inset-0 h-full w-full object-cover"
+            src={source}
+            alt={index === activeImage ? 'Shri Vishwakarma Jewellers showroom and craftsmanship in Akola' : ''}
+            animate={{ opacity: index === activeImage ? 1 : 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.55, ease: 'easeInOut' }}
+            loading="lazy"
+            decoding="async"
+            aria-hidden={index !== activeImage}
+            key={source}
+          />
         ))}
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160a07]/55 via-transparent to-black/10" />
