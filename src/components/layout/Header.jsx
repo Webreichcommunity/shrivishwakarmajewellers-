@@ -134,10 +134,10 @@ export default function Header({ path }) {
                   </Button>
                   <Button
                     className="min-w-0"
-                    href={`https://wa.me/${business.rawPhone}`}
+                    href={`https://wa.me/${business.goldRawPhone}`}
                     variant="outline"
                   >
-                    WhatsApp
+                    Gold WhatsApp
                   </Button>
                 </div>
                 <p className="mt-auto pt-5 text-[11px] leading-5 text-white/55">

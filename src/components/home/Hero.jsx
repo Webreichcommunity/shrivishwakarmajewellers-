@@ -8,8 +8,8 @@ import TypewriterWord from '../ui/TypewriterWord.jsx'
 const heroPrinciples = [
   {
     label: 'Our foundation',
-    title: 'Values · Mission · Vision',
-    text: 'Integrity, thoughtful guidance and enduring craftsmanship.',
+    title: 'A legacy of trust.',
+    text: 'Quality and timeless craftsmanship, across generations.',
   },
   {
     label: 'Our promise',
@@ -56,7 +56,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18 }}
         >
-          Gold, diamond, silver and heirloom-inspired pieces, brought together
+          Gold, diamond, silver, platinum and heirloom-inspired pieces, brought together
           with thoughtful guidance and a family promise of trust.
         </motion.p>
         <motion.div
@@ -70,7 +70,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          className="mt-6 grid grid-cols-2 gap-2 border-t border-white/15 pt-4 sm:gap-3"
+          className="mt-6 grid grid-cols-1 gap-2 border-t border-white/15 pt-4 sm:grid-cols-2 sm:gap-3"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.42 }}

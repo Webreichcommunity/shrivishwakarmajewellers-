@@ -9,7 +9,7 @@ export const localBusinessSchema = {
   logo: `${siteUrl}/logo.png`,
   image: images.showroom,
   foundingDate: business.founded,
-  telephone: business.phone,
+  telephone: [business.goldPhone, business.silverPhone],
   email: business.email,
   priceRange: '₹₹₹',
   address: {

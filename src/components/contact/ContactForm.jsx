@@ -60,6 +60,7 @@ export default function ContactForm() {
           <option value="" disabled>Select a collection or service</option>
           <option>Gold jewellery</option>
           <option>Diamond jewellery</option>
+          <option>Platinum jewellery</option>
           <option>Silver jewellery or articles</option>
           <option>Polki, gemstones or malas</option>
           <option>Custom order or repair</option>

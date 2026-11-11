@@ -11,8 +11,8 @@ export default function BlogPage() {
         label="The jewellery journal"
         title="Useful knowledge, thoughtfully shared."
         text="Practical guides on hallmarking, diamonds, gifting and care—written to help you ask better questions and choose with confidence."
-        image={images.gemstone}
-        imageAlt="Gemstone jewellery detail"
+        image={images.blogHero}
+        imageAlt="Heritage craftsmanship books and jewellery sketches in an editorial still life"
       />
       <section className={`${sectionPad} bg-[#ece5e0]`}>
         <ArticleCards />

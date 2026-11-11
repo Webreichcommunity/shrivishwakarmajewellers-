@@ -16,7 +16,8 @@ export default function VisitCta() {
         <p className="text-sm text-white/70">{business.hours}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Button href={business.maps} variant="light">Get directions</Button>
-          <Button href={`https://wa.me/${business.rawPhone}`} variant="outline">WhatsApp us</Button>
+          <Button href={`https://wa.me/${business.goldRawPhone}`} variant="outline">WhatsApp Gold</Button>
+          <Button href={`https://wa.me/${business.silverRawPhone}`} variant="outline">WhatsApp Silver</Button>
         </div>
       </div>
     </section>

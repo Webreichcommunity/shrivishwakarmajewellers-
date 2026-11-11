@@ -56,7 +56,7 @@ export default function ArticlePage({ slug }) {
             <div className="mb-3 bg-[#e6d3ce] p-5">
               <p className={eyebrow}>Need personal guidance?</p>
               <h3 className="mb-5 font-serif text-2xl font-normal leading-tight text-[#441e0b]">Continue the conversation at our Akola showroom.</h3>
-              <Button href={`https://wa.me/${business.rawPhone}`}>WhatsApp us</Button>
+              <Button href={`https://wa.me/${business.goldRawPhone}`}>WhatsApp the Gold team</Button>
             </div>
             <ShareButtons article={article} />
           </aside>

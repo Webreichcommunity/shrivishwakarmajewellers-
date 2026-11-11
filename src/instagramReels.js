@@ -6,33 +6,33 @@
 // full-screen autoplay experience used by the home-page Reel viewer.
 export const instagramReels = [
   {
-    title: 'Shri Krishana Jangid',
-    description: 'A glimpse of Shri Krishana Jangid and the dedication behind our jewellery legacy.',
-    url: 'https://www.instagram.com/reel/DeoJ37AC4b2/?utm_source=ig_web_copy_link&srtk=MzRlODBiNWFlZA==',
+    title: 'Devotional Kada Collection',
+    description: 'Discover Hanuman, Mahakal and Khatu Shyam inspired kadas created to carry faith with you.',
+    url: 'https://www.instagram.com/reel/DewcLmFxdcz/?utm_source=ig_web_copy_link&cplk=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
     video: '/reels/reel-01.mp4',
   },
   {
-    title: 'Festival Offers 50% Off',
-    description: 'Celebrate more with up to 50% off on selected festival jewellery designs.',
-    url: 'https://www.instagram.com/reel/DeJVZYuRD0Q/?utm_source=ig_web_copy_link&cplk=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
+    title: 'A Jewellery Hack Worth Saving',
+    description: 'A practical jewellery tip to remember for your next styling, care or shopping moment.',
+    url: 'https://www.instagram.com/reel/DdvhLYiT0zm/?utm_source=ig_web_copy_link&obrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
     video: '/reels/reel-02.mp4',
   },
   {
-    title: 'Offer is Coming',
-    description: 'A special jewellery offer is on its way. Follow us and stay tuned for the reveal.',
-    url: 'https://www.instagram.com/reel/DeEt_lnT10J/?utm_source=ig_web_copy_link&vrfl=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
+    title: 'Diwali Lakshmi Collection',
+    description: 'A festive collection of beautifully crafted Maa Lakshmi idols for a meaningful Diwali celebration.',
+    url: 'https://www.instagram.com/reel/DfEhjzJtWw5/?utm_source=ig_web_copy_link&psln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
     video: '/reels/reel-03.mp4',
   },
   {
-    title: 'Budget Under 40K',
-    description: 'Discover elegant jewellery selections designed to fit beautifully within a Rs. 40,000 budget.',
-    url: 'https://www.instagram.com/reel/DdY4gG6zO8X/?utm_source=ig_web_copy_link&srtk=MzRlODBiNWFlZA==',
+    title: 'Why Vishwakarma Jewellers?',
+    description: 'Gold, diamonds, silver and gifting brought together with quality, purity and lasting trust.',
+    url: 'https://www.instagram.com/reel/Dcuy70bRWfW/?utm_source=ig_web_copy_link&vrfl=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
     video: '/reels/reel-04.mp4',
   },
   {
-    title: 'Ganesh Festival Products',
-    description: 'Celebrate Ganesh festival with thoughtfully crafted products for devotion and meaningful gifting.',
-    url: 'https://www.instagram.com/reel/DdHAp_FxD_I/?utm_source=ig_web_copy_link&cplk=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
+    title: 'The Timeless Charm of Silver',
+    description: 'Premium silver designs for everyday elegance, festive celebrations and every generation.',
+    url: 'https://www.instagram.com/reel/DazWejNir6g/?utm_source=ig_web_copy_link&vrfl=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==',
     video: '/reels/reel-05.mp4',
   },
 ]

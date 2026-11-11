@@ -9,9 +9,9 @@ export default function CollectionPreview() {
       <SectionHeading
         label="Curated for every chapter"
         title="Explore our jewellery world"
-        text="Swipe through four collection families, each with its own character—from everyday elegance to once-in-a-lifetime celebrations."
+        text="Swipe through five collection families, each with its own character—from everyday elegance to once-in-a-lifetime celebrations."
       />
-      <div className="-mx-5 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+      <div className="-mx-5 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 xl:grid-cols-5">
         {collectionFamilies.map((family, index) => (
           <Reveal
             as="article"
@@ -34,7 +34,9 @@ export default function CollectionPreview() {
               <span className="text-[10px] font-medium text-[#e6d3ce]">0{index + 1}</span>
               <h3 className="mt-2 font-serif text-3xl font-normal">{family.name}</h3>
               <p className="mt-1 text-[11px] uppercase tracking-[0.09em] text-white/65">
-                {family.items.length} curated categories
+                {family.galleryOnly
+                  ? `${family.items.length} featured pieces`
+                  : `${family.items.length} curated ${family.items.length === 1 ? 'category' : 'categories'}`}
               </p>
               <a
                 className="mt-4 flex justify-between border-t border-white/35 pt-3 text-[11px] font-medium uppercase tracking-[0.11em] no-underline"

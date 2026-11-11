@@ -39,7 +39,8 @@ export default function CollectionsPage() {
         image={images.gold}
         imageAlt="Gold jewellery collection"
       >
-        <Button href={`https://wa.me/${business.rawPhone}`}>Ask about availability</Button>
+        <Button href={`https://wa.me/${business.goldRawPhone}`}>Gold &amp; Platinum enquiries</Button>
+        <Button href={`https://wa.me/${business.silverRawPhone}`} variant="light">Silver enquiries</Button>
       </PageHero>
 
       <div className="sticky top-[6.75rem] z-40 overflow-x-auto border-y border-[#d6a84a]/20 bg-[#ece5e0]/75 px-3 py-2 shadow-[0_12px_35px_rgba(68,30,11,.12)] backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:top-[7.25rem] sm:px-6">
@@ -87,6 +88,43 @@ export default function CollectionsPage() {
             </div>
             <p className="max-w-xl text-sm leading-7 text-[#73584a] sm:text-base">{family.intro}</p>
           </div>
+          {family.galleryOnly ? (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+              {family.items.map((item, index) => (
+                <Reveal
+                  as="article"
+                  className={`group relative aspect-[4/5] min-h-[360px] overflow-hidden bg-[#441e0b] shadow-xl shadow-[#441e0b]/10 ${
+                    index === family.items.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
+                  }`}
+                  delay={index * 0.04}
+                  key={item.name}
+                >
+                  <img
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.045]"
+                    src={item.image}
+                    alt={`${item.name} at Shri Vishwakarma Jewellers`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#241005]/90 via-transparent to-transparent" />
+                  <div className="absolute inset-x-5 bottom-5 z-10 text-white">
+                    <h3 className="sr-only">{item.name}</h3>
+                    <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#f0d18f]">
+                      Platinum jewellery · {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <a
+                      className="mt-3 flex justify-between border-t border-white/35 pt-3 text-[11px] font-medium uppercase tracking-[0.1em] no-underline transition hover:border-[#f0d18f] hover:text-[#f0d18f]"
+                      href={`https://wa.me/${business.goldRawPhone}?text=${encodeURIComponent(`Hello, I would like to know more about this platinum jewellery piece.`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Enquire about this piece <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          ) : (
           <div className="grid gap-3 lg:grid-cols-[.72fr_1.28fr] lg:gap-4">
             <Reveal
               as="div"
@@ -138,7 +176,7 @@ export default function CollectionsPage() {
                       <h3 className="my-2 font-serif text-2xl font-normal sm:text-3xl">{item.name}</h3>
                       <a
                         className="flex justify-between border-t border-white/35 pt-3 text-[11px] font-medium uppercase tracking-[0.1em] no-underline transition hover:border-[#f0d18f] hover:text-[#f0d18f]"
-                        href={`https://wa.me/${business.rawPhone}?text=${encodeURIComponent(`Hello, I would like to know more about ${item.name}.`)}`}
+                        href={`https://wa.me/${family.id === 'silver' ? business.silverRawPhone : business.goldRawPhone}?text=${encodeURIComponent(`Hello, I would like to know more about ${item.name}.`)}`}
                         target="_blank"
                         rel="noreferrer"
                       >
@@ -150,6 +188,7 @@ export default function CollectionsPage() {
               })}
             </div>
           </div>
+          )}
         </section>
       ))}
       <VisitCta />

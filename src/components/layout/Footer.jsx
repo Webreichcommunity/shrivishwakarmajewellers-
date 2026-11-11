@@ -29,7 +29,7 @@ const footerLinks = [...navigation, { label: 'Contact', href: '/contact/' }]
 
 export default function Footer() {
   const socials = [
-    ['whatsapp', `https://wa.me/${business.rawPhone}`, 'WhatsApp'],
+    ['whatsapp', `https://wa.me/${business.goldRawPhone}`, 'WhatsApp the Gold team'],
     ['instagram', business.instagram, 'Instagram'],
     ['facebook', business.facebook, 'Facebook'],
   ]
@@ -50,7 +50,7 @@ export default function Footer() {
           </a>
           <h2 className="sr-only" id="footer-brand-title">{business.name}</h2>
           <p className="mt-5 max-w-md text-sm leading-7 text-[#f4ded0]/70">
-            Gold, diamond, silver and heirloom-inspired jewellery, brought together
+            Gold, diamond, silver, platinum and heirloom-inspired jewellery, brought together
             with thoughtful guidance and a family promise of trust.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
@@ -89,9 +89,18 @@ export default function Footer() {
             Contact
           </h2>
           <div className="grid max-w-md gap-3 text-sm leading-6 text-[#f4ded0]/75">
-            <a className="w-fit text-inherit no-underline transition hover:text-[#efc96f]" href={`tel:+${business.rawPhone}`}>
-              {business.phone}
-            </a>
+            <div>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#d6a84a]">Gold</span>
+              <a className="w-fit text-inherit no-underline transition hover:text-[#efc96f]" href={`tel:+${business.goldRawPhone}`}>
+                {business.goldPhone}
+              </a>
+            </div>
+            <div>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#d6a84a]">Silver</span>
+              <a className="w-fit text-inherit no-underline transition hover:text-[#efc96f]" href={`tel:+${business.silverRawPhone}`}>
+                {business.silverPhone}
+              </a>
+            </div>
             <a className="break-words text-inherit no-underline transition hover:text-[#efc96f]" href={`mailto:${business.email}`}>
               {business.email}
             </a>

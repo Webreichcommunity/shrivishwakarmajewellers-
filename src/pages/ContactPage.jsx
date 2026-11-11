@@ -7,8 +7,9 @@ import PageHero from '../components/ui/PageHero.jsx'
 
 const contactDetails = [
   ['01', 'Showroom', business.address, business.maps, 'Open Google Maps ↗'],
-  ['02', 'Phone & WhatsApp', business.phone, `https://wa.me/${business.rawPhone}`, 'Start a WhatsApp chat ↗'],
-  ['03', 'Email & hours', `${business.email} · ${business.hours}`, `mailto:${business.email}`, 'Send an email ↗'],
+  ['02', 'Shri Vishwakarma Jewellers Gold', business.goldPhone, `https://wa.me/${business.goldRawPhone}`, 'WhatsApp the Gold team ↗'],
+  ['03', 'Shri Vishwakarma Jewellers Silver', business.silverPhone, `https://wa.me/${business.silverRawPhone}`, 'WhatsApp the Silver team ↗'],
+  ['04', 'Email & hours', `${business.email} · ${business.hours}`, `mailto:${business.email}`, 'Send an email ↗'],
 ]
 
 export default function ContactPage() {
@@ -22,7 +23,8 @@ export default function ContactPage() {
         imageAlt="Shri Vishwakarma Jewellers Akola showroom"
       >
         <Button href={business.maps}>Get directions</Button>
-        <Button href={`tel:${business.rawPhone}`} variant="light">Call {business.phone}</Button>
+        <Button href={`tel:+${business.goldRawPhone}`} variant="light">Call Gold</Button>
+        <Button href={`tel:+${business.silverRawPhone}`} variant="light">Call Silver</Button>
       </PageHero>
 
       <section className={`${sectionPad} grid gap-10 bg-[#ece5e0] lg:grid-cols-[.8fr_1.2fr] lg:gap-[7vw]`}>
