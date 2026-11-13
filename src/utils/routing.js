@@ -9,6 +9,7 @@ export function getRoute() {
     '/collections': 'collections',
     '/blog': 'blog',
     '/announcements': 'announcements',
+    '/gold-rate': 'goldRate',
     '/contact': 'contact',
   }
 

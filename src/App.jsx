@@ -11,6 +11,7 @@ import ArticlePage from './pages/ArticlePage.jsx'
 import BlogPage from './pages/BlogPage.jsx'
 import CollectionsPage from './pages/CollectionsPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
+import GoldRatePage from './pages/GoldRatePage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import {
@@ -31,6 +32,7 @@ const pages = {
   collections: CollectionsPage,
   blog: BlogPage,
   announcements: AnnouncementsPage,
+  goldRate: GoldRatePage,
   contact: ContactPage,
   notFound: NotFoundPage,
 }

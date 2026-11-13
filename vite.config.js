@@ -12,6 +12,7 @@ export default defineConfig({
         about: resolve(import.meta.dirname, 'about/index.html'),
         collections: resolve(import.meta.dirname, 'collections/index.html'),
         announcements: resolve(import.meta.dirname, 'announcements/index.html'),
+        goldRate: resolve(import.meta.dirname, 'gold-rate/index.html'),
         blog: resolve(import.meta.dirname, 'blog/index.html'),
         hallmarkArticle: resolve(import.meta.dirname, 'blog/understanding-gold-hallmarks-huid/index.html'),
         diamondArticle: resolve(import.meta.dirname, 'blog/how-to-understand-diamond-4cs/index.html'),

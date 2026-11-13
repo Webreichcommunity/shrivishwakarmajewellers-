@@ -5,6 +5,7 @@ export default {
     "./about/index.html",
     "./collections/index.html",
     "./announcements/index.html",
+    "./gold-rate/index.html",
     "./blog/**/*.html",
     "./contact/index.html",
     "./src/**/*.{js,ts,jsx,tsx}",

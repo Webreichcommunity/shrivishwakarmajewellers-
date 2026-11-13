@@ -15,6 +15,7 @@ export const business = {
 }
 
 export const siteUrl = 'https://shrivishwakarmajewellers.in'
+export const goldRateUrl = 'https://goldrate.webreich.in/shrivishwakarmajewellers'
 
 const pexels = (id) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`
@@ -43,7 +44,7 @@ export const navigation = [
   { label: 'Our Legacy', href: '/about/' },
   { label: 'Collections', href: '/collections/' },
   { label: 'Articles', href: '/blog/' },
-  { label: 'Announcements', href: '/announcements/' },
+  { label: 'Gold Rate', href: '/gold-rate/' },
 ]
 
 export const collectionFamilies = [
@@ -160,6 +161,7 @@ export const metaByRoute = {
   collections: { title: 'Jewellery Collections | Gold, Silver, Diamond & Platinum in Akola', description: 'Explore gold, 18kt, 22kt, silver, diamond, platinum, polki, gemstone, malas, coins, utensils and gift articles at Shri Vishwakarma Jewellers Akola.', path: '/collections/' },
   blog: { title: 'Jewellery Guides & Articles | Shri Vishwakarma Jewellers', description: 'Practical jewellery guides from Shri Vishwakarma Jewellers on gold hallmarks, HUID, diamonds, gifting and thoughtful buying.', path: '/blog/' },
   announcements: { title: 'Announcements | Shri Vishwakarma Jewellers Akola', description: 'View showroom updates, collection previews and sample announcement formats from Shri Vishwakarma Jewellers Akola.', path: '/announcements/' },
+  goldRate: { title: 'Today\'s Gold Rate | Shri Vishwakarma Jewellers Akola', description: 'View the latest gold rates from Shri Vishwakarma Jewellers, Akola.', path: '/gold-rate/' },
   contact: { title: 'Contact Shri Vishwakarma Jewellers | Akola Showroom', description: 'Call, WhatsApp or visit Shri Vishwakarma Jewellers opposite Akola Municipal Corporation on Mahatma Gandhi Road. View hours and directions.', path: '/contact/' },
   notFound: { title: 'Page Not Found | Shri Vishwakarma Jewellers', description: 'Return to Shri Vishwakarma Jewellers and explore our collections, legacy and showroom information.', path: '/404/' },
 }
